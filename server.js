@@ -19,19 +19,14 @@ app.set("view engine", "ejs")      // view engine ejs ekanligini korsatib beryap
 
 
 //      4 ) ROUTING CODE :
+app.post("/create-item", function(req,res){
+    console.log(req.body)
+    res.json({test: "success"}) ;
+})
 
-app.get("/hello" , function (req , res){
-    // res.end("Hello world ");
-    // res.end("<h1> Hello world </h1> ");
-    //   res.end(`<h1 style="backround: red" > Hello world </h1> `)
-      res.end("<h1> Hello world </h1> "); 
-
-});
-
-app.get("/gift" , function (req , res){
-      res.end("<h1> Siz sovgalar sahifasidasiz. </h1> "); 
-
-});
+app.get("/",function(req, res){
+    res.render("harid") ;
+}) ;
  
 
 // oxirida server hosil qilib olamiz. http --core modul. 
