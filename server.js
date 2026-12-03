@@ -3,6 +3,18 @@ const express= require("express");
 const app = express( ) ;
 const http = require("http")
 
+const fs = require("fs")
+
+let user ;
+fs.readFile("database/user.json", "utf8",(err,data)=>{
+    if(err) {
+        console.log("ERROR:",err)
+
+    } else {
+       user = JSON.parse(data) 
+    }
+}) ;
+
 //     1 ) KIRISH  KODLARI :
 app.use(express.static("public")) ; // public folder hamma uchun ochiq 
 app.use(express.json()) ; // kirib kelayotgan json formatdagi malumotni objectga ozgartirib beradi.
@@ -21,8 +33,13 @@ app.set("view engine", "ejs")      // view engine ejs ekanligini korsatib beryap
 //      4 ) ROUTING CODE :
 app.post("/create-item", function(req,res){
     console.log(req.body)
-    res.json({test: "success"}) ;
+    res.json({test: "success"}) ; 
 })
+
+app.get("/author" , (req,res) => {
+     res.render("author" , {user:user}) 
+})
+
 
 app.get("/",function(req, res){
     res.render("harid") ;
@@ -34,4 +51,4 @@ const server  = http.createServer(app) ;
 let PORT = 3000 ;
 server.listen(PORT , function(){
     console.log("the server is running succesfully on port: ", PORT);
-})
+}) 
