@@ -36,17 +36,41 @@ app.set("view engine", "ejs")      // view engine ejs ekanligini korsatib beryap
 
 //      4 ) ROUTING CODE :
 app.post("/create-item", function(req,res){
-    console.log(req.body)
-    res.json({test: "success"}) ; 
+    // console.log(req.body);
+      console.log("user entered /create-item")
+    const new_reja = req.body.reja
+    // res.json({test: "success"}) ;
+    // res.end("success")       //vaqtinchalikka
+
+    db.collection("plans").insertOne({reja:new_reja},(err,data)=>{
+        if(err){
+            console.log(err);
+            res.end("Nimadir xato ketdi");
+        
+        } else {
+            res.end("Successfully qoshildi")
+        }
+    });
 })
 
 app.get("/author" , (req,res) => {
      res.render("author" , {user:user}) 
+    
 })
 
 
 app.get("/",function(req, res){
-    res.render("reja") ;
+    console.log("user entered /")
+    db.collection("plans").find().toArray((err,data)=> {
+        if(err){
+            console.log(err);
+            res.end("Something went wrong");
+        } else {
+            // console.log(data);
+            res.render("reja",{items:data}) ;
+        }
+    })
+    
 }) ;
  
 
