@@ -1,24 +1,29 @@
 /*
-A-TASK: 
-
-Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
-MASALAN countLetter("e", "engineer") 3ni return qiladi.
+B-TASK: 
 
 
+
+Shunday, function tuzingki, bu function yagona parametrga ega bo'lib
+string tarkibidagi sonlar miqdorini qaytarsin
+
+
+Masalan: countDigits("ad2a54y79wet0sfgb9")
+Yuqoridagi string tarkibida 7 dona raqam qatnashganligi uchun, natija 7 qaytadi
 */
 
-// MASALANI YECHIMI : 
-function countLetter (Letter , Word) {
+function countDigits (srt) {
+   //  let i = 0;
     let count = 0;
-     for (let i = 0; i < Word.length; i++) {
+    for( let i = 0; i < srt.length ; i++){
+         if(srt[i]>="0" && srt[i]<="9") {
+        count ++ ;
+       
+    }
+    } 
+     return count ;
    
-        if ( Word[i] === Letter ) {
-            count ++ ;
-        }
-  
-}
-return count ;
 }
 
-console.log("Masalani Yechimi : ", countLetter("e","engineer"));
+
+console.log(countDigits("ad2a54y79wet0sfgb9"))
 
