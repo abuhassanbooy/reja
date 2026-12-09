@@ -43,13 +43,9 @@ app.post("/create-item", function(req,res){
     // res.end("success")       //vaqtinchalikka
 
     db.collection("plans").insertOne({reja:new_reja},(err,data)=>{
-        if(err){
-            console.log(err);
-            res.end("Nimadir xato ketdi");
-        
-        } else {
-            res.end("Successfully qoshildi")
-        }
+       console.log(data.ops) ;         // object ichida id bilan console.beradi bizga
+    
+        res.json(data.ops[0]);
     });
 })
 
