@@ -1,3 +1,5 @@
+// const { response } = require("express"); // bu toxtatib qoladi 
+
 console.log("Fronted js ishga tushdi. ")
 
 function itemTemplate(item){
@@ -33,3 +35,37 @@ document.getElementById('create-form').addEventListener('submit',function(e){
         console.log('Iltimos qaytadan harakat qiling ....')
     }) ;
 })
+
+
+
+
+
+document.addEventListener('click', function(e){
+  console.log(e) ;
+  // delete : 
+if (e.target.classList.contains('delete-me')) {
+  // if(confirm('Aniq ochimqochimsiz ?')) {
+  //   alert('Yes deb jabovi berildi') ;
+  //   else{
+  //     alert('No deb javob berildi. ')
+  //   }
+  // }
+  axios.post('/delete-item',{id: e.target.getAttribute('data-id')})
+  .then((response) => {
+    console.log(response.data)
+    alert('aniq shuni ochirmoqchimisiz ?  ')
+    e.target.parentElement.parentElement.remove()
+  })
+  .catch((err)=>{
+    
+    console.log('iltimos qaytadan urinib koring . ')
+  })
+} 
+  // edit :
+if (e.target.classList.contains('edit-me')) {
+  alert('Siz edit tugmasini bosdingiz')
+}
+})
+
+
+
