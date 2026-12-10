@@ -1,5 +1,7 @@
 // const { response } = require("express"); // bu toxtatib qoladi 
 
+//const  { response }  = require("./app");
+
 console.log("Fronted js ishga tushdi. ")
 
 function itemTemplate(item){
@@ -63,8 +65,34 @@ if (e.target.classList.contains('delete-me')) {
 } 
   // edit :
 if (e.target.classList.contains('edit-me')) {
-  alert('Siz edit tugmasini bosdingiz')
+  // let userInput = prompt("Ozgartirish kiriting : ", 'hohlagan gap') ;
+  let userInput = prompt("Ozgartirish kiriting : ", e.target.parentElement.parentElement.querySelector('.item-text').innerHTML) ;
+  if(userInput){
+    // console.log(userInput)
+    axios.post('/edit-item',{id: e.target.getAttribute('data-id'),new_input: userInput,
+    })
+    .then((response)=>{
+      console.log(response.data) ;
+      //e.target.parentElement.parentElement.querySelector('.item-text').innerHTML = userInput ;
+        e.target.parentElement.parentElement.querySelector('.item-text').innerHTML = userInput ;
+    })
+    .catch((err)=>{
+      console.log('Yana bir marta urinib koring ')
+      
+    })
+  }
 }
+})
+
+document.getElementById('clean-all').addEventListener('click',function(){
+  axios.post('/delete-all',{delete_all: true}).then(response =>{
+    alert(response.data.state); //84-qator
+
+
+
+    // // reload qilish :
+    document.location.reload();
+  })
 })
 
 

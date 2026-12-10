@@ -64,6 +64,34 @@ app.get("/author" , (req,res) => {
      res.render("author" , {user:user}) 
     
 })
+//  EDIT QILISH UCHUN : 
+app.post('/edit-item',(req,res)=>{
+    const data = req.body;
+    console.log(data) ;
+    db.collection('plans').findOneAndUpdate({_id: new mongodb.ObjectId(data.id)},
+{$set:{reja:data.new_input}},function(err,data){
+    res.json({state:"oxshadi!!!!!!!!!"})
+}) 
+    //    res.end('shu yergacha tekshirib olamiz')
+})
+
+
+
+
+app.post('/delete-all',(req,res)=>{
+    if(req.body.delete_all){
+        db.collection('plans').deleteMany({},function(){
+            res.json({state:"hama yoq ochib ketdi..."})
+        })
+    }
+   
+})
+
+
+
+
+
+
 
 
 app.get("/",function(req, res){
